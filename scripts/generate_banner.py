@@ -351,13 +351,13 @@ CARDS = (
         "glyph": "logo",
     },
     {
-        "slug": "smartdrive",
-        "repo": "smart-drive-os",
-        "title": "SmartDrive-OS",
-        "kicker": "PYTHON · SQLITE FTS5 · MCP",
-        "desc": "Move and tidy the folders on a drive without breaking your coding agents and IDEs.",
-        "chips": ("on PyPI", "9 MCP tools", "zero dependencies"),
-        "glyph": "drive",
+        "slug": "lyra",
+        "repo": "LIVA",
+        "title": "Lyra",
+        "kicker": "RUST · TAURI · LLAMA.CPP",
+        "desc": "A voice AI companion whose LLM, speech recognition and voice run on your own PC.",
+        "chips": ("Vietnamese & English", "3D avatar", "no open ports"),
+        "glyph": "logo",
     },
 )
 
@@ -448,6 +448,12 @@ LOGO_SIZE = 176
 LOGO_STRENGTH = {"dark": ".22", "light": ".18"}
 # Logos whose colours depend on the theme style them through classes; the card supplies them.
 LOGO_CSS = {
+    "lyra": {
+        "dark": ".ly-star{fill:#ede9fe}.ly-vega{fill:#fde68a}.ly-vcore{fill:#ffffff}"
+                ".ly-l0{stop-color:#ddd6fe}.ly-l1{stop-color:#93c5fd}.ly-g0{stop-color:#fff7dc}.ly-g1{stop-color:#a78bfa}",
+        "light": ".ly-star{fill:#6d28d9}.ly-vega{fill:#d97706}.ly-vcore{fill:#fffbeb}"
+                 ".ly-l0{stop-color:#7c3aed}.ly-l1{stop-color:#2563eb}.ly-g0{stop-color:#fde68a}.ly-g1{stop-color:#c4b5fd}",
+    },
     "oxideswarm": {
         "dark": ".ox-shell{fill:#ffffff;stroke:#64748b;stroke-width:2;stroke-linejoin:round}"
                 ".logo-badge .ox-shell{stroke-width:5}",
