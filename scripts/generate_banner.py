@@ -338,7 +338,7 @@ CARDS = (
         "title": "OxideSwarm",
         "kicker": "RUST · TOKIO · IROH QUIC",
         "desc": "One Rust binary turns your Macs, Windows PCs and Linux boxes into a build-and-test grid.",
-        "chips": ("v0.4.4", "macOS · Windows · Linux", "MCP"),
+        "chips": ("v0.4.9", "macOS · Windows · Linux", "MCP"),
         "glyph": "logo",
     },
     {

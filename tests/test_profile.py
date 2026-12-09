@@ -180,6 +180,15 @@ class ArtTests(unittest.TestCase):
             self.assertEqual(len(steps), len(stats_module.RANKS))
             self.assertEqual(list(steps), sorted(set(steps)))
 
+    def test_every_trophy_note_fits_its_badge(self):
+        # Reaching a new milestone must never stop the daily refresh: fit() raises on overflow.
+        stats_module = import_script("generate_stats")
+        for _, _, noun, steps in stats_module.TROPHIES:
+            for level in (None, *range(len(steps))):
+                note = stats_module.trophy_note(level, noun, steps).upper()
+                with self.subTest(note=note):
+                    stats_module.fit("mono-500", note, 9.5, stats_module.BADGE_TEXT_W, 0.08)
+
     def test_activity_axis_covers_the_peak_in_at_most_four_steps(self):
         activity = import_script("generate_activity")
         for peak in (0, 1, 4, 5, 17, 69, 100, 1234):
