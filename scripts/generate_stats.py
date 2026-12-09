@@ -43,6 +43,9 @@ METRICS = (
 
 # Trophies rank a number against eight milestones, from C (the first) to SSS (the last).
 RANKS = ("C", "B", "A", "AA", "AAA", "S", "SS", "SSS")
+BADGE_GAP = 12
+BADGE_W = (WIDTH - 2 * X0 - BADGE_GAP * 3) / 4
+BADGE_TEXT_W = BADGE_W - 66  # right of the rank circle
 TROPHIES = (
     ("Stargazer", "stars", "stars", (1, 10, 30, 50, 100, 200, 500, 1000)),
     ("Deep Committer", "commits", "commits", (1, 100, 250, 500, 1000, 2000, 5000, 10000)),
@@ -115,6 +118,16 @@ def glyph(name: str, x: float, y: float, color: str, scale: float = 0.875) -> st
     )
 
 
+def milestone(value: int) -> str:
+    """A trophy milestone, thousands as K so "1K+ PULL REQUESTS" fits its badge."""
+    return f"{value // 1000}K" if value >= 1000 and value % 1000 == 0 else number(value)
+
+
+def trophy_note(level: int | None, noun: str, milestones: tuple[int, ...]) -> str:
+    """The line under a trophy: the milestone reached, or what the first one needs."""
+    return f"{milestone(milestones[level])}+ {noun}" if level is not None else f"first {noun.split()[-1]}"
+
+
 def build_stats(stats: dict[str, int], theme_name: str) -> str:
     theme = THEMES[theme_name]
     kicker, caption = "GITHUB", "public repositories · refreshed daily"
@@ -151,22 +164,21 @@ def build_stats(stats: dict[str, int], theme_name: str) -> str:
         f'<line x1="{X0}" x2="{WIDTH - X0}" y1="226" y2="226" stroke="{theme["dots"]}" stroke-opacity=".12"/>'
     )
 
-    gap = 12
-    badge_w, badge_h, badge_y = (WIDTH - 2 * X0 - gap * (len(TROPHIES) - 1)) / len(TROPHIES), 56, 244
+    badge_w, badge_h, badge_y = BADGE_W, 56, 244
     titles, notes, letters, described = [], [], [], []
     for i, (title, field, noun, milestones) in enumerate(TROPHIES):
-        x = X0 + i * (badge_w + gap)
+        x = X0 + i * (badge_w + BADGE_GAP)
         level = rank(stats[field], milestones)
         letter = RANKS[level] if level is not None else "–"
-        note = f"{number(milestones[level])}+ {noun}" if level is not None else f"first {noun.split()[-1]}"
+        note = trophy_note(level, noun, milestones)
         if level is not None and level >= RANKS.index("S"):
             color = theme["head"]
         elif level is not None and level >= RANKS.index("A"):
             color = theme["accent"]
         else:
             color = theme["dim"]
-        fit("sans-500", title, 14.5, badge_w - 66)
-        fit("mono-500", note.upper(), 9.5, badge_w - 66, 0.08)
+        fit("sans-500", title, 14.5, BADGE_TEXT_W)
+        fit("mono-500", note.upper(), 9.5, BADGE_TEXT_W, 0.08)
         cx, cy = x + 30, badge_y + badge_h / 2
         titles.append(title)
         notes.append(note.upper())
