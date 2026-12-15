@@ -338,7 +338,7 @@ CARDS = (
         "title": "OxideSwarm",
         "kicker": "RUST · TOKIO · IROH QUIC",
         "desc": "One Rust binary turns your Macs, Windows PCs and Linux boxes into a build-and-test grid.",
-        "chips": ("v0.4.9", "macOS · Windows · Linux", "MCP"),
+        "chips": ("v0.4.11", "macOS · Windows · Linux", "MCP"),
         "glyph": "logo",
     },
     {
@@ -563,9 +563,10 @@ AWARDS = (
     {
         "slug": "hackerrank",
         "icon": "trophy",
-        "value": "2× Silver · #50 and #153",
-        "event": "HackerRank Orchestrate · Oct & Dec 2026",
-        "href": "https://www.hackerrank.com/profile/duonganhdn2000",
+        "value": "#50 of 4,090 · top 1.2%",
+        "event": "HackerRank Orchestrate · 2× Silver · 2026",
+        "href": "https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/"
+        "ghost-data-still-exists/leaderboard?page=2",
     },
     {
         "slug": "arc",
