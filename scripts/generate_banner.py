@@ -563,10 +563,9 @@ AWARDS = (
     {
         "slug": "hackerrank",
         "icon": "trophy",
-        "value": "#50 of 4,090 · top 1.2%",
-        "event": "HackerRank Orchestrate · Oct 2026",
-        "href": "https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/"
-        "ghost-data-still-exists/leaderboard?page=2",
+        "value": "2× Silver · #50 and #153",
+        "event": "HackerRank Orchestrate · Oct & Dec 2026",
+        "href": "https://www.hackerrank.com/profile/duonganhdn2000",
     },
     {
         "slug": "arc",

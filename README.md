@@ -25,13 +25,13 @@ Software Engineering student at **FPT University**, Hanoi. I build **AI agents t
 ### Recognition
 
 <p align="center">
-  <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists/leaderboard?page=2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/award-hackerrank-dark.svg"><img src="./assets/award-hackerrank-light.svg" width="412" alt="#50 of 4,090 (top 1.2%) at HackerRank Orchestrate, October 2026 — leaderboard"></picture></a>
+  <a href="https://www.hackerrank.com/profile/duonganhdn2000"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/award-hackerrank-dark.svg"><img src="./assets/award-hackerrank-light.svg" width="412" alt="Two silver medals at HackerRank Orchestrate 2026: #50 of 4,090 in October and #153 of 4,448 in December — HackerRank profile"></picture></a>
   <a href="https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026/leaderboards?round=phase-2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/award-arc-dark.svg"><img src="./assets/award-arc-light.svg" width="412" alt="#33 of 309 on the ARC White-Box Estimation Challenge 2026, final Phase 2 leaderboard"></picture></a>
   <a href="https://drive.google.com/file/d/1K1Sfw4AnxBfi7deHBIaIqpH9cJ-G3ti9/view"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/award-denso-dark.svg"><img src="./assets/award-denso-light.svg" width="412" alt="Top 4 and Promising Award at DENSO Factory Hacks 2025 — certificate"></picture></a>
   <a href="https://github.com/DuongNAD/VN_AI_Innovation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/award-vaic-dark.svg"><img src="./assets/award-vaic-light.svg" width="412" alt="Team lead of MindSync at the Vietnam AI Innovation Challenge (VAIC) 2026 national final — project repository"></picture></a>
 </p>
 
-<p align="center"><sub>Also: <a href="https://drive.google.com/file/d/1Hl0qvEHIbgp6Fus2o0EukKZImMNrEr-I/view">HackerRank Orchestrate certificate, September 2026</a></sub></p>
+<p align="center"><sub>Leaderboards: <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working/leaderboard">Orchestrate December 2026 (#153 of 4,448, 76.7/100)</a> · <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists/leaderboard?page=2">Orchestrate October 2026 (#50 of 4,090)</a> · Also: <a href="https://drive.google.com/file/d/1Hl0qvEHIbgp6Fus2o0EukKZImMNrEr-I/view">HackerRank Orchestrate certificate, September 2026</a></sub></p>
 
 ### Toolbox
 
