@@ -267,5 +267,23 @@ class FetcherTests(unittest.TestCase):
         self.assertIn('y2025:contributionsCollection(from:"2025-01-01T00:00:00Z"', fetcher.years_query([2025, 2026]))
 
 
+    def test_release_chip_comes_from_the_fetched_tag(self):
+        spec = importlib.util.spec_from_file_location("fetch_releases", ROOT / "scripts" / "fetch-releases.py")
+        fetcher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fetcher)
+        self.assertEqual(fetcher.latest_tag({"tag_name": " v0.4.11 ", "name": "OxideSwarm 0.4.11"}), "v0.4.11")
+        with self.assertRaises(ValueError):
+            fetcher.latest_tag({"message": "Not Found"})
+
+        banner = import_script("generate_banner")
+        card = next(c for c in banner.CARDS if "{release}" in c["chips"])
+        self.assertIn(card["repo"], fetcher.REPOS)
+        self.assertEqual(banner.resolve_chips(card, {card["repo"]: "v9.9.9"})["chips"][0], "v9.9.9")
+        self.assertNotIn("{release}", banner.resolve_chips(card, {})["chips"])
+        tag = banner.read_releases()[card["repo"]]
+        for theme in ("dark", "light"):
+            self.assertIn(tag, (ROOT / "assets" / f"card-{card['slug']}-{theme}.svg").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

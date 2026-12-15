@@ -1,8 +1,9 @@
 name: Refresh README activity
 
-# Once a day: fetch the last month of contributions and the profile's GitHub numbers, then
-# redraw the activity graph and the stats panel in both GitHub themes. Everything else in the
-# README is static art from scripts/generate_banner.py.
+# Once a day: fetch the last month of contributions, the profile's GitHub numbers and the
+# latest release tags, then redraw the activity graph, the stats panel and the project cards
+# that show a release, in both GitHub themes. Everything else in the README is static art
+# from scripts/generate_banner.py.
 
 on:
   schedule:
@@ -43,10 +44,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/fetch-stats.py
 
-      - name: Render activity graph and stats panel
+      - name: Fetch latest release tags
+        # Keeps the previous tag of any repository whose call fails.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch-releases.py
+
+      - name: Render activity graph, stats panel and release cards
         run: |
           python3 scripts/generate_activity.py
           python3 scripts/generate_stats.py
+          python3 scripts/generate_banner.py card-oxideswarm
 
       - name: Check the profile
         # A broken graph or panel is never committed.
@@ -57,7 +65,8 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add assets/activity.json assets/activity-dark.svg assets/activity-light.svg \
-            assets/stats.json assets/stats-dark.svg assets/stats-light.svg
-          git commit -m "Refresh activity graph and stats" || exit 0
+            assets/stats.json assets/stats-dark.svg assets/stats-light.svg \
+            assets/releases.json assets/card-oxideswarm-dark.svg assets/card-oxideswarm-light.svg
+          git commit -m "Refresh activity graph, stats and releases" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin HEAD:"${GITHUB_REF_NAME}"

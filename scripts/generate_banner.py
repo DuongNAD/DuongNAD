@@ -24,9 +24,11 @@ from __future__ import annotations
 
 import base64
 import io
+import json
 import logging
 import math
 import re
+import sys
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -41,6 +43,8 @@ SCRIPTS = Path(__file__).resolve().parent
 FONTS = SCRIPTS / "fonts"
 LOGOS = SCRIPTS / "logos"
 ASSETS = SCRIPTS.parent / "assets"
+# Latest release tag per repository, written by fetch-releases.py during the daily refresh.
+RELEASES = ASSETS / "releases.json"
 
 GOLDEN_ANGLE = math.pi * (3 - math.sqrt(5))  # 137.508 degrees
 
@@ -322,6 +326,18 @@ def build_header(theme_name: str) -> str:
 
 # --------------------------------------------------------------------------- project cards
 
+def read_releases() -> dict[str, str]:
+    return json.loads(RELEASES.read_text(encoding="utf-8")) if RELEASES.is_file() else {}
+
+
+def resolve_chips(spec: dict, releases: dict[str, str]) -> dict:
+    """The card spec with its "{release}" chip replaced by the repository's latest tag (or dropped)."""
+    chips = tuple(
+        releases.get(spec["repo"], "") if chip == "{release}" else chip for chip in spec["chips"]
+    )
+    return {**spec, "chips": tuple(chip for chip in chips if chip)}
+
+
 CARDS = (
     {
         "slug": "anima",
@@ -338,7 +354,7 @@ CARDS = (
         "title": "OxideSwarm",
         "kicker": "RUST · TOKIO · IROH QUIC",
         "desc": "One Rust binary turns your Macs, Windows PCs and Linux boxes into a build-and-test grid.",
-        "chips": ("v0.4.11", "macOS · Windows · Linux", "MCP"),
+        "chips": ("{release}", "macOS · Windows · Linux", "MCP"),
         "glyph": "logo",
     },
     {
@@ -650,19 +666,25 @@ def build_award(spec: dict, theme_name: str) -> str:
 def build_all() -> dict[str, str]:
     """Every static asset, keyed by file name under assets/."""
     built = {}
+    releases = read_releases()
     for theme in THEMES:
         built[f"header-{theme}.svg"] = build_header(theme)
         for spec in CARDS:
-            built[f"card-{spec['slug']}-{theme}.svg"] = build_card(spec, theme)
+            built[f"card-{spec['slug']}-{theme}.svg"] = build_card(resolve_chips(spec, releases), theme)
         for spec in AWARDS:
             built[f"award-{spec['slug']}-{theme}.svg"] = build_award(spec, theme)
     return built
 
 
 def main() -> None:
+    """Write every asset, or with arguments only those whose file name starts with one of them
+    (the daily refresh redraws just the cards that show a release: card-oxideswarm)."""
     logging.getLogger("fontTools.subset").setLevel(logging.ERROR)
     ASSETS.mkdir(exist_ok=True)
+    prefixes = tuple(sys.argv[1:])
     for filename, svg in build_all().items():
+        if prefixes and not filename.startswith(prefixes):
+            continue
         path = ASSETS / filename
         path.write_text(svg, encoding="utf-8", newline="\n")
         print(f"wrote {path.relative_to(SCRIPTS.parent)} ({len(svg.encode('utf-8')) / 1024:.1f} KB)")
