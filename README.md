@@ -31,7 +31,7 @@ Software Engineering student at **FPT University**, Hanoi. I build **AI agents t
   <a href="https://github.com/DuongNAD/VN_AI_Innovation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/award-vaic-dark.svg"><img src="./assets/award-vaic-light.svg" width="412" alt="Team lead of MindSync at the Vietnam AI Innovation Challenge (VAIC) 2026 national final — project repository"></picture></a>
 </p>
 
-<p align="center"><sub>Also: <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working/leaderboard">HackerRank Orchestrate December 2026, second silver (#153 of 4,448, top 3.4%)</a> · <a href="https://drive.google.com/file/d/1Hl0qvEHIbgp6Fus2o0EukKZImMNrEr-I/view">HackerRank Orchestrate certificate, September 2026</a></sub></p>
+<p align="center"><sub>Also: <a href="https://drive.google.com/file/d/1A9tHQ2jGQKOaqmsbLVI45zuJCWJsAXnz/view">HackerRank Orchestrate December 2026, second silver (#153 of 4,459, top 3.4%) — certificate</a> · <a href="https://drive.google.com/file/d/1Hl0qvEHIbgp6Fus2o0EukKZImMNrEr-I/view">HackerRank Orchestrate certificate, September 2026</a></sub></p>
 
 ### Toolbox
 
